@@ -1,0 +1,71 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site_name }} - تسوّق أونلاين وادفع عند الاستلام.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/store.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'products:home' %}">
+        <span class="brand-mark">{{ site_name|slice:":1" }}</span>
+        <span>{{ site_name }}</span>
+      </a>
+
+      <form class="search" action="{% url 'products:home' %}" method="get" role="search">
+        <input type="search" name="q" value="{{ query|default:'' }}" placeholder="ابحث عن منتج..." aria-label="بحث في المنتجات">
+        <button class="btn btn-primary" type="submit">بحث</button>
+      </form>
+
+      <nav class="header-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'products:home' %}">الرئيسية</a>
+        <a class="nav-link" href="{% url 'cart:detail' %}">
+          السلة
+          {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+        </a>
+        {% if request.user.is_authenticated %}
+          <a class="nav-link" href="{% url 'orders:mine' %}">طلباتي</a>
+          <a class="nav-link" href="{% url 'users:profile' %}">{{ request.user.username }}</a>
+          <form method="post" action="{% url 'users:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-ghost" type="submit">خروج</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{% url 'users:login' %}">دخول</a>
+          <a class="btn btn-sm btn-primary" href="{% url 'users:register' %}">حساب جديد</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <div class="flashes" role="status">
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}">
+            <span>{{ message }}</span>
+            <button type="button" data-dismiss aria-label="إغلاق">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>{{ site_name }} — الدفع عند الاستلام، والشحن داخل مصر.</span>
+      <span>© {% now "Y" %} {{ site_name }}</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/store.js' %}" defer></script>
+</body>
+</html>

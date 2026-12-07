@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load store_tags %}
+
+{% block title %}السلة — {{ site_name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>السلة</h1>
+      <p>عدد القطع: {{ cart.count }}</p>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'products:home' %}">متابعة التسوق</a>
+  </div>
+
+  {% if cart.items.all %}
+    <div class="cart-layout">
+      <div class="cart-list">
+        {% for item in cart.items.all %}
+          <div class="cart-row">
+            <div class="thumb">
+              {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% else %}<span class="thumb-fallback">{{ item.product.initial }}</span>{% endif %}
+            </div>
+            <div class="cart-main">
+              <a class="title" href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+              <div class="unit num">سعر القطعة: {{ item.product.price|money }}</div>
+              <div class="line-total num">{{ item.subtotal|money }}</div>
+            </div>
+            <div class="cart-row-actions">
+              <form class="qty-form" method="post" action="{% url 'cart:update' item.pk %}">
+                {% csrf_token %}
+                <label class="small muted" for="qty-{{ item.pk }}">الكمية</label>
+                <input class="qty-input" id="qty-{{ item.pk }}" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" inputmode="numeric">
+                <button class="btn btn-sm" type="submit">تحديث</button>
+              </form>
+              <form method="post" action="{% url 'cart:remove' item.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-danger" type="submit">حذف</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <aside class="card summary">
+        <h2>ملخص الطلب</h2>
+        <div class="summary-row"><span>عدد القطع</span><span class="num">{{ cart.count }}</span></div>
+        <div class="summary-row"><span>الشحن</span><span>يحدد عند التأكيد</span></div>
+        <div class="summary-row total"><span>الإجمالي</span><span class="num">{{ cart.total|money }}</span></div>
+        <a class="btn btn-primary btn-block" style="margin-top:16px" href="{% url 'orders:checkout' %}">إتمام الطلب</a>
+        <p class="small muted" style="margin:12px 0 0">الدفع عند الاستلام. هنتواصل معاك لتأكيد العنوان.</p>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty">
+      <h2>السلة فاضية</h2>
+      <p>ابدأ من المنتجات وارجع هنا لإتمام الطلب.</p>
+      <a class="btn btn-primary" href="{% url 'products:home' %}">تسوّق المنتجات</a>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load store_tags %}
+
+{% block title %}إتمام الطلب — {{ site_name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>إتمام الطلب</h1>
+      <p>اكتب بيانات التوصيل، والدفع عند الاستلام.</p>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'cart:detail' %}">رجوع للسلة</a>
+  </div>
+
+  <div class="cart-layout">
+    <form class="card" method="post" style="padding:24px" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="flash error" style="margin-bottom:16px">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary btn-block" type="submit">تأكيد الطلب</button>
+      <p class="small muted" style="margin:12px 0 0">بالضغط على تأكيد الطلب، بياناتك تُستخدم لتوصيل الطلب فقط.</p>
+    </form>
+
+    <aside class="card summary">
+      <h2>الطلب</h2>
+      {% for item in cart.items.all %}
+        <div class="summary-row">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <span class="num">{{ item.subtotal|money }}</span>
+        </div>
+      {% endfor %}
+      <div class="summary-row total"><span>الإجمالي</span><span class="num">{{ cart.total|money }}</span></div>
+    </aside>
+  </div>
+{% endblock %}

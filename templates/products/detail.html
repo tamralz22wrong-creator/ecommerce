@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load store_tags %}
+
+{% block title %}{{ product.name }} — {{ site_name }}{% endblock %}
+{% block description %}{{ product.description|default:product.name|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <a href="{% url 'products:home' %}">الرئيسية</a>
+    {% if product.category %} / <a href="{% url 'products:home' %}?category={{ product.category.slug }}">{{ product.category.name }}</a>{% endif %}
+    / {{ product.name }}
+  </div>
+
+  <div class="detail-layout">
+    <div class="detail-media">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <span class="thumb-fallback" style="font-size:64px">{{ product.initial }}</span>
+      {% endif %}
+    </div>
+
+    <div class="card" style="padding:24px">
+      <h1>{{ product.name }}</h1>
+      <div class="detail-price num">{{ product.price|money }}</div>
+      <span class="pill {% if product.in_stock %}{% if product.stock <= 3 %}low{% else %}ok{% endif %}{% else %}out{% endif %}">
+        {% if product.in_stock %}{% if product.stock <= 3 %}آخر {{ product.stock }} قطع{% else %}متوفر — {{ product.stock }} قطعة{% endif %}{% else %}غير متوفر حالياً{% endif %}
+      </span>
+
+      {% if product.description %}
+        <p style="margin-top:16px;color:var(--ink-soft)">{{ product.description|linebreaksbr }}</p>
+      {% endif %}
+
+      {% if product.in_stock %}
+        <form method="post" action="{% url 'cart:add' product.pk %}" class="buy-form">
+          {% csrf_token %}
+          <div class="qty-field">
+            <label for="quantity">الكمية</label>
+            <input class="qty-input" id="quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" inputmode="numeric">
+          </div>
+          <button class="btn btn-primary" type="submit" name="add" value="1">أضف للسلة</button>
+          <button class="btn btn-block" type="submit" name="buy_now" value="1">اشترِ الآن</button>
+        </form>
+      {% else %}
+        <p class="muted" style="margin-top:16px">المنتج خلص من المخزن. تقدر تشوف منتجات تانية من نفس القسم تحت.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related %}
+    <section style="margin-top:32px">
+      <div class="page-head"><div><h2>منتجات مشابهة</h2></div></div>
+      <div class="grid">
+        {% for item in related %}
+          <article class="product-card">
+            <a class="thumb" href="{{ item.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">{% else %}<span class="thumb-fallback">{{ item.initial }}</span>{% endif %}
+            </a>
+            <div class="product-body">
+              <a class="name" href="{{ item.get_absolute_url }}">{{ item.name }}</a>
+              <div class="product-meta"><span class="price num">{{ item.price|money }}</span></div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

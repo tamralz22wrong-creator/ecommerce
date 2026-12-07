@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load store_tags %}
+
+{% block title %}الطلب {{ order.reference }} — {{ site_name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>تم إنشاء الطلب</h1>
+      <p>رقم الطلب <strong class="num">{{ order.reference }}</strong> — احتفظ بالرقم للمتابعة.</p>
+    </div>
+    <span class="pill ok">{{ order.get_status_display }}</span>
+  </div>
+
+  <div class="cart-layout">
+    <div class="card" style="overflow:hidden">
+      <div class="order-lines">
+        {% for item in order.items.all %}
+          <div class="order-line">
+            <div>
+              <div class="title">{{ item.name }}</div>
+              <div class="unit num">{{ item.quantity }} × {{ item.price|money }}</div>
+            </div>
+            <span class="price num">{{ item.subtotal|money }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="card summary">
+      <h2>بيانات التوصيل</h2>
+      <div class="summary-row"><span>الاسم</span><span>{{ order.customer_name }}</span></div>
+      <div class="summary-row"><span>الهاتف</span><span class="num" dir="ltr">{{ order.phone }}</span></div>
+      <div class="summary-row"><span>العنوان</span><span>{{ order.address }}</span></div>
+      {% if order.notes %}<div class="summary-row"><span>ملاحظات</span><span>{{ order.notes }}</span></div>{% endif %}
+      <div class="summary-row total"><span>الإجمالي</span><span class="num">{{ order.total|money }}</span></div>
+      <a class="btn btn-primary btn-block" style="margin-top:16px" href="{% url 'products:home' %}">متابعة التسوق</a>
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load store_tags %}
+
+{% block title %}حسابي — {{ site_name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>حسابي</h1>
+      <p>{{ request.user.username }}{% if request.user.first_name %} — {{ request.user.first_name }}{% endif %}</p>
+    </div>
+    <form method="post" action="{% url 'users:logout' %}">
+      {% csrf_token %}
+      <button class="btn btn-ghost" type="submit">تسجيل الخروج</button>
+    </form>
+  </div>
+
+  <div class="card" style="padding:24px;margin-bottom:24px">
+    <h2 style="margin-bottom:12px">آخر الطلبات</h2>
+    {% if orders %}
+      <div class="order-cards">
+        {% for order in orders %}
+          <a class="order-card" href="{{ order.get_absolute_url }}">
+            <div>
+              <div class="ref num">{{ order.reference }}</div>
+              <div class="small muted">{{ order.created_at|date:"j M Y" }} — {{ order.items_count }} قطعة</div>
+            </div>
+            <div class="side">
+              <span class="price num">{{ order.total|money }}</span>
+              <span class="pill">{{ order.get_status_display }}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">مفيش طلبات لسه. <a href="{% url 'products:home' %}">ابدأ التسوق</a></p>
+    {% endif %}
+  </div>
+{% endblock %}
