@@ -15,4 +15,4 @@ def cart_summary(request):
 def site_meta(request):
     from django.conf import settings
 
-    return {'site_name': getattr(settings, 'SITE_NAME', 'متجر')}
+    return {'site_name': getattr(settings, 'SITE_NAME', 'إياد ستور')}

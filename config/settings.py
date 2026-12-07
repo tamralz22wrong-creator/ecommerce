@@ -98,7 +98,7 @@ LOGIN_REDIRECT_URL = 'products:home'
 LOGOUT_REDIRECT_URL = 'products:home'
 
 # Store name shown in the header, page titles and receipts.
-SITE_NAME = os.environ.get('STORE_NAME', 'متجر')
+SITE_NAME = os.environ.get('STORE_NAME', 'إياد ستور')
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [

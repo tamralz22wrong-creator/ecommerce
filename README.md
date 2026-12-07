@@ -1,4 +1,4 @@
-# متجر — E-commerce store (Django + DRF)
+# إياد ستور — E-commerce store (Django + DRF)
 
 An Arabic-first (RTL) online store built with Django and Django REST Framework:
 product catalogue with search, filter and sorting, a guest or signed-in cart,
@@ -6,6 +6,10 @@ checkout that turns the cart into an order and cuts stock, and a small JSON API
 that powers the same flows.
 
 ![واجهة المتجر على الكمبيوتر](docs/screenshots/home-desktop.png)
+
+> **نسخة عرض سريعة:** <https://tamralz22wrong-creator.github.io/ecommerce-demo/> —
+> نفس المتجر كصفحات ثابتة (HTML/CSS/JS) من غير سيرفر، عشان تشوف الشكل من غير تشغيل Django.
+> الطلبات هناك تجريبية ومش حقيقية. الكود في ريبو `ecommerce-demo`، والريبو ده هو الأصل.
 
 ## المميزات
 
@@ -15,7 +19,7 @@ that powers the same flows.
 - **حسابات**: تسجيل، دخول، خروج، وصفحة "حسابي" فيها آخر الطلبات.
 - **لوحة تحكم** لإدارة الأقسام والمنتجات والطلبات (Django admin).
 - **API** بـ DRF: منتجات، سلة، طلبات.
-- **91 اختبار آلي** تغطي المتجر والسلة والطلبات والحسابات والـ API.
+- **93 اختبار آلي** تغطي المتجر والسلة والطلبات والحسابات والـ API.
 
 ## Quick start
 
@@ -90,10 +94,11 @@ static/        التصميم (CSS) والجافاسكريبت
 | `DJANGO_SECRET_KEY` | مفتاح تطوير | مفتاح Django — لازم تغيّره قبل النشر |
 | `DJANGO_DEBUG` | `1` | `0` في الإنتاج |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | الدومينات المسموح بها، مفصولة بفاصلة |
-| `STORE_NAME` | `متجر` | اسم المتجر في الهيدر وعنوان الصفحات |
+| `STORE_NAME` | `إياد ستور` | اسم المتجر في الهيدر وعنوان الصفحات |
 
 ## ملاحظات
 
 - قاعدة البيانات SQLite للتطوير؛ أي قاعدة بيانات يدعمها Django تشتغل بتغيير `DATABASES`.
 - رفع صور المنتجات بيتم من لوحة التحكم، والملفات بتتحفظ في `media/`.
 - الدفع حالياً "عند الاستلام"؛ بوابات الدفع (Paymob/Fawry) لسه مش موصولة.
+- صور المنتجات التجريبية في `static/seed_images/` من Pexels (رخصة Pexels) — المصادر والترخيص في [CREDITS.md](CREDITS.md). `python manage.py seed_demo` بينسخها لـ `media/` وبيربطها بالمنتجات.

@@ -17,6 +17,6 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-admin.site.site_header = 'لوحة تحكم المتجر'
-admin.site.site_title = 'لوحة تحكم المتجر'
+admin.site.site_header = 'لوحة تحكم إياد ستور'
+admin.site.site_title = 'لوحة تحكم إياد ستور'
 admin.site.index_title = 'إدارة المنتجات والطلبات'

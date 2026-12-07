@@ -163,3 +163,37 @@ class ProductAPITests(TestCase):
         hidden = make_product(name='مخفي', is_active=False)
         response = self.client.get(f'/api/products/{hidden.pk}/')
         self.assertEqual(response.status_code, 404)
+
+
+# --- seed_demo: real product photos -----------------------------------------
+
+import tempfile
+from io import StringIO
+from pathlib import Path
+
+from django.core.management import call_command
+from django.test import override_settings
+
+from products.models import Product as _SeedProduct
+
+
+class SeedDemoImagesTests(TestCase):
+    def test_seed_demo_gives_every_product_a_photo(self):
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                call_command('seed_demo', stdout=StringIO())
+
+                self.assertEqual(_SeedProduct.objects.count(), 10)
+                for product in _SeedProduct.objects.all():
+                    self.assertTrue(product.image, f'{product.name} بلا صورة')
+                    self.assertTrue(
+                        Path(media_root, product.image.name).exists(),
+                        f'ملف الصورة مش موجود: {product.image.name}',
+                    )
+
+    def test_seed_demo_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                call_command('seed_demo', stdout=StringIO())
+                call_command('seed_demo', stdout=StringIO())
+                self.assertEqual(_SeedProduct.objects.count(), 10)
