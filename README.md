@@ -1,5 +1,7 @@
 # إياد ستور — E-commerce store (Django + DRF)
 
+> **In English:** an Arabic-first (RTL) e-commerce store built with Django and Django REST Framework. Product catalogue with search, filter and sorting, a guest or signed-in cart, checkout that turns the cart into an order and cuts stock, and a small JSON API for the same flows. 93 automated tests pass. A static demo of the front end is live at <https://tamralz22wrong-creator.github.io/ecommerce-demo/> (orders there are not real).
+
 An Arabic-first (RTL) online store built with Django and Django REST Framework:
 product catalogue with search, filter and sorting, a guest or signed-in cart,
 checkout that turns the cart into an order and cuts stock, and a small JSON API
