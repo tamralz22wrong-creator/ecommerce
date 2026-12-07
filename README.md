@@ -59,7 +59,7 @@ python manage.py test
 النتيجة المتوقعة:
 
 ```
-Ran 91 tests
+Ran 93 tests
 OK
 ```
 
